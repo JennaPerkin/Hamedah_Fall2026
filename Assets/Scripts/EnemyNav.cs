@@ -18,6 +18,9 @@ public class EnemyNav : MonoBehaviour
     [Header("States")]
     public float sightRange;
     bool isPlayerInSightRange;
+
+    [Header("Health")]
+    public int health = 3;
     // Start is called before the first frame update
     void Awake()
     {

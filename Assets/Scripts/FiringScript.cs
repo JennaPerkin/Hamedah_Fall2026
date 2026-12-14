@@ -19,10 +19,18 @@ public class FiringScript : MonoBehaviour
     [SerializeField] GameObject projectile;
     [SerializeField] float shootForce;
     [SerializeField] float shootUpwardforce;
+
+    [Header("Game Juice")]
+    public AudioSource src;
+    public ParticleSystem trailSystem;
+    public CamShake camShakeRef;
+    public float shakeDuration;
+    public float shakeIntensity;
     // Start is called before the first frame update
     void Start()
     {
         readyToShoot = true;
+        src = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -38,6 +46,9 @@ public class FiringScript : MonoBehaviour
 
     void Shoot()
     {
+        src.Play();
+        trailSystem.Play();
+        camShakeRef.ShakeCamera(shakeDuration, shakeIntensity);
         if(raycastShoot)
         {
             RaycastShoot();
@@ -56,7 +67,16 @@ public class FiringScript : MonoBehaviour
         {
             Debug.Log("Hit Enemy");
             Vector3 hitPosition = hit.point;
-            Destroy(hit.transform.gameObject);
+            EnemyNav enemyScriptRef = hit.transform.gameObject.GetComponent<EnemyNav>();
+            if(enemyScriptRef != null)
+            {
+                enemyScriptRef.health--;
+                Debug.Log(enemyScriptRef.health);
+                if (enemyScriptRef.health <= 0)
+                {
+                    Destroy(hit.transform.gameObject);
+                }
+            }
         }
         else
         {
